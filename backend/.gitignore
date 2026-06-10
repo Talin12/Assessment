@@ -1,0 +1,9 @@
+# Environment
+.env
+
+# Binaries
+/bin/
+*.exe
+
+# OS
+.DS_Store
