@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import "./globals.css";
 
+import { AuthProvider } from "@/context/auth-context";
+
 const geist = Geist({
   subsets: ["latin"],
 });
@@ -21,7 +23,7 @@ export default function RootLayout({
       <body
         className={`${geist.className} min-h-screen bg-gray-50 text-gray-900 antialiased`}
       >
-        {children}
+        <AuthProvider>{children}</AuthProvider>
       </body>
     </html>
   );
