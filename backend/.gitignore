@@ -1,9 +1,13 @@
 # Environment
 .env
 
-# Binaries
-/bin/
-*.exe
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Django
+staticfiles/
 
 # OS
 .DS_Store

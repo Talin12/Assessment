@@ -1,29 +1,29 @@
 # TaskFlow — Task Management System
 
-A full-stack task management application built with **Go (Gin)**, **PostgreSQL**, and **Next.js 15**.
+A full-stack task management application built with **Django REST Framework**, **PostgreSQL**, and **Next.js 15**.
 
 ## Tech Stack
 
 | Layer    | Technology                                              |
 | -------- | ------------------------------------------------------- |
 | Frontend | Next.js 15 (App Router), TypeScript, Tailwind CSS       |
-| Backend  | Go, Gin, pgx                                            |
+| Backend  | Django, Django REST Framework                           |
 | Database | PostgreSQL                                              |
-| Auth     | JWT with bcrypt password hashing                        |
+| Auth     | JWT with hashed passwords                               |
 
 ## Project Structure
 
 ```
 .
 ├── backend/
-│   ├── cmd/api/            # Application entry point
-│   ├── internal/
-│   │   ├── config/         # Environment configuration
-│   │   ├── database/       # PostgreSQL connection pool
-│   │   ├── handlers/       # HTTP handlers
-│   │   └── router/         # Route registration & middleware
-│   ├── migrations/         # SQL migrations (up/down)
-│   └── Makefile
+│   ├── config/             # Django project: settings, URLs, WSGI/ASGI
+│   │   └── settings/       # base / development / production
+│   ├── apps/
+│   │   ├── core/           # Shared base models, health check
+│   │   ├── users/          # Custom email-based User model
+│   │   └── tasks/          # Task domain model
+│   ├── manage.py
+│   └── requirements.txt
 └── frontend/
     └── src/
         ├── app/            # Next.js App Router pages
@@ -34,27 +34,24 @@ A full-stack task management application built with **Go (Gin)**, **PostgreSQL**
 
 ### Prerequisites
 
-- Go 1.22+
+- Python 3.12+
 - Node.js 20+
 - PostgreSQL 14+
-
-### Database
-
-```bash
-createdb task_management
-cd backend
-make migrate-up
-```
 
 ### Backend
 
 ```bash
+createdb task_management
 cd backend
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 cp .env.example .env   # then edit values
-go run ./cmd/api
+python manage.py migrate
+python manage.py runserver 8080
 ```
 
-The API listens on `http://localhost:8080`. Health check: `GET /api/v1/health`.
+The API listens on `http://localhost:8080`. Health check: `GET /api/health/`.
 
 ### Frontend
 
